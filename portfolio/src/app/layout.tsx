@@ -1,21 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import MobileNav from "@/components/MobileNav";
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 export const metadata: Metadata = {
-  title: "Fernando Mattos — Full Stack Developer",
+  metadataBase: new URL("https://fmmportfolio.vercel.app"),
+  title: {
+    default: "Fernando Mattos – Full Stack Developer",
+    template: "%s – Fernando Mattos",
+  },
   description:
-    "Portfolio of Fernando Mattos, a Full Stack Developer specialising in React, Next.js, TypeScript, NestJS, Express. and Node.js",
+    "Portfolio of Fernando Mattos, a Full Stack Developer specialising in React, Next.js, TypeScript, NestJS, Express.js and Node.js",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export default function RootLayout({
@@ -24,12 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt" suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
+          defaultTheme="system"
+          enableSystem
         >
           <Header />
           <div className="flex flex-col flex-grow pb-20 md:pb-0">

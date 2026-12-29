@@ -5,26 +5,24 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const ToggleTheme = () => {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
-  if (!mounted) return null;
+  // Same size as the button, so the header does not shift on load
+  if (!mounted) return <span className="h-9 w-9" />;
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-      className="relative flex h-10 w-20 items-center rounded-full
-                 bg-[var(--secondary)] transition-colors duration-500
-                 cursor-pointer border-2 border-[var(--accent)]"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full
+                 text-[var(--text-secondary)] transition-colors
+                 hover:bg-[var(--secondary)] hover:text-[var(--text)]"
     >
-      <span
-        className={`absolute left-1 flex h-8 w-8 items-center justify-center rounded-full
-                     shadow-md transition-all duration-500
-                    ${theme === "dark" ? "translate-x-0" : "translate-x-10"}`}
-      >
-        {theme === "dark" ? <Moon size={20} /> : <Sun size={20} />}
-      </span>
+      {isDark ? <Moon size={18} /> : <Sun size={18} />}
     </button>
   );
 };

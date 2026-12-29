@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, User, FolderKanban, Award, Moon, Sun } from "lucide-react";
+import { Home, User, FolderKanban, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
@@ -10,15 +10,16 @@ const navLinks = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about-me", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: FolderKanban },
-  { href: "/certificates", label: "Certs", icon: Award },
 ];
 
 const MobileNav = () => {
   const pathname = usePathname();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  const isDark = resolvedTheme === "dark";
 
   return (
     <nav
@@ -34,26 +35,30 @@ const MobileNav = () => {
         justifyContent: "space-around",
       }}
     >
-      {navLinks.map(({ href, label, icon: Icon }) => (
-        <Link
-          key={href}
-          href={href}
-          className={`flex flex-col items-center gap-1 text-xs px-3 py-1 rounded-lg transition-colors ${
-            pathname === href
-              ? "text-[var(--accent)]"
-              : "text-[var(--text-secondary)]"
-          }`}
-        >
-          <Icon size={22} strokeWidth={pathname === href ? 2.5 : 1.5} />
-          <span>{label}</span>
-        </Link>
-      ))}
+      {navLinks.map(({ href, label, icon: Icon }) => {
+        const active =
+          pathname === href ||
+          (href !== "/" && pathname.startsWith(`${href}/`));
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={`flex flex-col items-center gap-1 text-xs px-3 py-1 rounded-lg transition-colors ${
+              active ? "text-[var(--accent)]" : "text-[var(--text-secondary)]"
+            }`}
+          >
+            <Icon size={22} strokeWidth={active ? 2.5 : 1.5} />
+            <span>{label}</span>
+          </Link>
+        );
+      })}
       {mounted && (
         <button
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          onClick={() => setTheme(isDark ? "light" : "dark")}
+          aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
           className="flex flex-col items-center gap-1 text-xs px-3 py-1 rounded-lg text-[var(--text-secondary)] cursor-pointer"
         >
-          {theme === "dark" ? (
+          {isDark ? (
             <Moon size={22} strokeWidth={1.5} />
           ) : (
             <Sun size={22} strokeWidth={1.5} />

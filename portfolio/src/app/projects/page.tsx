@@ -1,133 +1,115 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import ProjectCard, { textLink } from "@/components/ProjectCard";
 
-const projects = [
-  {
-    title: "Dublin Rentals",
-    description: "Find your next home in Dublin!",
-    tech: ["Next.js", "NestJS", "AWS Ec2", "Prisma"],
-    demo: "https://houserentingdublin.xyz",
-    github: "https://github.com/FernandoMMattos/house-renting",
-    desktopImage: "/projects/dublin-rentals-desktop.webp",
-    mobileImage: "/projects/dublin-rentals-mobile.webp",
-    responsive: true
-  },
-  {
-    title: "Cl00things",
-    description:
-      "A clothing wishlist app where users can save, filter, and organize fashion items.",
-    tech: ["Next.js", "Firebase"],
-    demo: "https://cl00things.vercel.app",
-    github: "https://github.com/f-manfrinm/cl00things",
-    desktopImage: "/projects/cl00things-desktop.webp",
-    mobileImage: "/projects/cl00things-mobile.webp",
-    responsive: true,
-  },
-  {
-    title: "POS System",
-    description: "This POS system was really buggy where I worked, so I fixed for fun",
-    tech: ["Next.js"],
-    demo: "https://toast-system-clone.vercel.app",
-    github: "https://github.com/FernandoMMattos/Toast-system-clone",
-    desktopImage: "/projects/rd-desktop.webp",
-    mobileImage: "",
-    responsive: false
-  },
-  {
-    title: "Weather App",
-    description: "A simple and fun way to check the weather.",
-    tech: ["Next.js"],
-    demo: "https://weather-alpha-ashen.vercel.app/",
-    github: "https://github.com/FernandoMMattos/Weather/tree/main/weather",
-    desktopImage: "/projects/weather-desktop.webp",
-    mobileImage: "/projects/weather-mobile.webp",
-    responsive: true,
-  },
-];
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Web apps built by Fernando Mattos, from a rental platform to an alarm that knows the bus timetable.",
+};
 
 const Projects = () => {
   return (
-    <main className="max-w-5xl mx-auto p-6 flex-grow">
-      <h1 className="text-3xl font-bold mb-4">Projects</h1>
+    <main className="mx-auto w-full max-w-5xl flex-grow px-5 md:px-6">
+      <header className="flex flex-col items-center py-14 text-center md:py-20">
+        <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
+          Projects
+        </h1>
+        <p className="mt-4 max-w-lg text-xl leading-relaxed text-balance text-[var(--text-secondary)]">
+          From a rental platform to an alarm that knows the bus timetable.
+        </p>
+      </header>
 
-      <p className="text-[var(--text-secondary)] mb-8 leading-relaxed">
-        The projects below represent my hands-on experience in web development.
-        They showcase not only the technologies I've studied{" "}
-        <span className="font-medium">
-          React, Next.js, TypeScript, Firebase, TailwindCSS, NestJS, Node.js
-        </span>{" "}
-        but also how I apply them to solve real problems. My goal with every
-        project is to learn, improve, and deliver something functional and
-        meaningful.
-      </p>
-
-      <div className="grid md:grid-cols-2 gap-6">
-        {projects.map((project) => (
-          <div
-            key={project.title}
-            className="border border-[var(--secondary)] rounded-xl p-5 shadow-sm hover:shadow-md transition flex flex-col"
-          >
-            <div className="flex gap-4 mb-4">
-              <div className="flex-1 bg-zinc-900 rounded-lg shadow-lg">
-                <div className="bg-zinc-800 rounded-t-lg h-6 flex items-center px-3 gap-2">
-                  <span className="w-3 h-3 bg-red-500 rounded-full"></span>{" "}
-                  <span className="w-3 h-3 bg-yellow-500 rounded-full"></span>
-                  <span className="w-3 h-3 bg-green-500 rounded-full"></span>
-                </div>
-                <div className="relative w-full h-40">
-                  <Image
-                    src={project.desktopImage}
-                    alt={`${project.title} desktop`}
-                    fill
-                    className="object-cover rounded-b-lg"
-                  />
-                </div>
-              </div>
-
-              {project.responsive && (
-                <div className="w-28 bg-zinc-900 rounded-2xl shadow-lg overflow-hidden">
-                  <div className="relative w-full h-40">
-                    <Image
-                      src={project.mobileImage}
-                      alt={`${project.title} mobile`}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <h2 className="text-xl font-semibold mb-2">{project.title}</h2>
-            <p className="mb-3 text-[var(--text-secondary)]">
-              {project.description}
-            </p>
-            <p className="text-sm mb-4">
-              <span className="font-semibold">Tech: </span>
-              {project.tech.join(", ")}
-            </p>
-
-            <div className="flex gap-4 mt-auto">
-              {project.demo !== "#" && (
-                <Link
-                  href={project.demo}
-                  className="underline hover:opacity-80"
-                  target="_blank"
-                >
-                  Live Demo
-                </Link>
-              )}
-              <Link
-                href={project.github}
-                className="underline hover:opacity-80"
-                target="_blank"
-              >
-                GitHub
-              </Link>
-            </div>
-          </div>
-        ))}
+      <div className="grid gap-5 md:grid-cols-2">
+        <ProjectCard
+          wide
+          title="Dublin Rentals"
+          description="Landlords post listings with photos and a location. Renters search by area, price and room type."
+          tech={["Next.js", "NestJS", "Prisma", "AWS EC2"]}
+          // No live demo: the AWS hosting has ended. Add a "Live demo" link
+          // here once the project is running somewhere else.
+          links={[
+            {
+              label: "View code",
+              href: "https://github.com/FernandoMMattos/house-renting",
+            },
+          ]}
+          image={{
+            src: "/projects/dublin-rentals-desktop.webp",
+            alt: "Dublin Rentals home page with a search bar and recent listings",
+            device: "desktop",
+          }}
+        />
+        <ProjectCard
+          wide
+          title="Bus Alarm"
+          description="Sets my alarm for the latest bus or Luas that still gets me to work on time, live delays included."
+          tech={["Python", "FastAPI", "React", "Fly.io"]}
+          links={[
+            { label: "How I built it", href: "/projects/bus-alarm" },
+            {
+              label: "View code",
+              href: "https://github.com/FernandoMMattos/dublin-bus-times",
+            },
+          ]}
+          image={{
+            src: "/projects/bus-alarm-mobile.webp",
+            alt: "Bus Alarm week planner with a morning, evening or off choice for each day",
+            device: "phone",
+          }}
+        />
+        <ProjectCard
+          wide
+          title="POS System"
+          description="The till at my old job was buggy, so I rebuilt it for fun."
+          tech={["Next.js"]}
+          links={[
+            {
+              label: "Live demo",
+              href: "https://toast-system-clone.vercel.app",
+            },
+            {
+              label: "View code",
+              href: "https://github.com/FernandoMMattos/Toast-system-clone",
+            },
+          ]}
+          image={{
+            src: "/projects/rd-desktop.webp",
+            alt: "POS System order screen with drink buttons and a running total",
+            device: "desktop",
+          }}
+        />
+        <ProjectCard
+          wide
+          title="Cl00things"
+          description="A clothing wishlist where you can save, filter and organise the pieces you want."
+          tech={["Next.js", "Firebase"]}
+          links={[
+            { label: "Live demo", href: "https://cl00things.vercel.app" },
+            {
+              label: "View code",
+              href: "https://github.com/FernandoMMattos/cl00things",
+            },
+          ]}
+          image={{
+            src: "/projects/cl00things-desktop.webp",
+            alt: "Cl00things wishlist with filters and a section for each type of clothing",
+            device: "desktop",
+          }}
+        />
       </div>
+
+      <p className="py-16 text-center text-lg md:py-20">
+        <Link
+          href="https://github.com/FernandoMMattos"
+          target="_blank"
+          className={textLink}
+        >
+          More on GitHub
+          <ArrowUpRight size={18} aria-hidden />
+        </Link>
+      </p>
     </main>
   );
 };
