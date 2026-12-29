@@ -1,14 +1,13 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useMounted } from "@/hooks/useMounted";
 import { Moon, Sun } from "lucide-react";
 
 const ToggleTheme = () => {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
-  useEffect(() => setMounted(true), []);
   // Same size as the button, so the header does not shift on load
   if (!mounted) return <span className="h-9 w-9" />;
 
