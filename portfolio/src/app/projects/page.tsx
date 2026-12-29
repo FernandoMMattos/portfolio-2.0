@@ -24,6 +24,7 @@ const Projects = () => {
       <div className="grid gap-5 md:grid-cols-2">
         <ProjectCard
           wide
+          eager
           title="Dublin Rentals"
           description="Landlords post listings with photos and a location. Renters search by area, price and room type."
           tech={["Next.js", "NestJS", "Prisma", "AWS EC2"]}
@@ -36,9 +37,9 @@ const Projects = () => {
             },
           ]}
           image={{
-            src: "/projects/dublin-rentals-desktop.webp",
+            src: "/projects/dublin-rentals-mobile.webp",
             alt: "Dublin Rentals home page with a search bar and recent listings",
-            device: "desktop",
+            device: "phone",
           }}
         />
         <ProjectCard

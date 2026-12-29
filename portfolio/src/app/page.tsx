@@ -59,6 +59,7 @@ const Home = () => {
         <div className="grid gap-5 md:grid-cols-2">
           <ProjectCard
             wide
+            eager
             heading="h3"
             title="Bus Alarm"
             description="Knows my shifts, the timetable and live delays, and sets my alarm for the latest bus that still gets me to work on time."

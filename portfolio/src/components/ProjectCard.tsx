@@ -6,7 +6,7 @@ export const textLink =
   "inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline";
 
 export const phoneFrame =
-  "overflow-hidden rounded-t-[2rem] border-x-[6px] border-t-[6px] border-zinc-700 bg-black pt-3 shadow-2xl";
+  "overflow-hidden rounded-t-[2rem] border-x-[6px] border-t-[6px] border-zinc-700 bg-black shadow-2xl";
 
 type ProjectCardProps = {
   title: string;
@@ -17,6 +17,8 @@ type ProjectCardProps = {
   image: { src: string; alt: string; device: "phone" | "desktop" };
   /** Full grid width, with the text beside the screenshot on larger screens. */
   wide?: boolean;
+  /** Load the screenshot straight away. Use for the first card on a page. */
+  eager?: boolean;
   heading?: "h2" | "h3";
 };
 
@@ -27,6 +29,7 @@ const ProjectCard = ({
   tech,
   image,
   wide = false,
+  eager = false,
   heading: Heading = "h2",
 }: ProjectCardProps) => {
   return (
@@ -90,6 +93,7 @@ const ProjectCard = ({
                 src={image.src}
                 alt={image.alt}
                 fill
+                loading={eager ? "eager" : "lazy"}
                 sizes="240px"
                 className="object-cover object-top"
               />
@@ -101,6 +105,7 @@ const ProjectCard = ({
               src={image.src}
               alt={image.alt}
               fill
+              loading={eager ? "eager" : "lazy"}
               sizes="565px"
               className="object-cover object-left-top"
             />
